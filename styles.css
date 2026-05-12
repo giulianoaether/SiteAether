@@ -48,6 +48,10 @@ svg {
 .header-inner {
   width: min(100%, 1280px);
   margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .brand {
@@ -86,6 +90,69 @@ svg {
   font-size: 12px;
   letter-spacing: 0.3em;
   line-height: 1;
+}
+
+.header-contact {
+  position: relative;
+}
+
+.header-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  color: var(--cyan);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.header-email svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.header-email:hover {
+  color: #ffffff;
+}
+
+.header-email-panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  z-index: 30;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.18);
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.header-email-panel a {
+  white-space: nowrap;
+}
+
+.header-email-panel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .section {
@@ -402,6 +469,10 @@ h1 span {
 
   .cta-actions {
     flex-direction: column;
+  }
+
+  .header-email span {
+    display: none;
   }
 }
 
