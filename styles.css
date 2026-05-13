@@ -525,3 +525,30 @@ h1 span {
     animation-duration: 1ms !important;
   }
 }
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  max-width: 100%;
+}
+
+.feature-card {
+  min-width: 0;
+}
+
+.feature-card span {
+  min-width: 0;
+}
+
+.feature-card strong,
+.feature-card small,
+.product-copy p,
+h1,
+h2 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
