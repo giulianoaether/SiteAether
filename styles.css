@@ -130,23 +130,40 @@ svg {
   top: calc(100% + 16px);
   right: 0;
   z-index: 30;
+
+  width: max-content;
+  max-width: min(90vw, 320px);
+
   padding: 12px 14px;
+
   background: rgba(0, 0, 0, 0.96);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 8px;
+
   box-shadow: 0 0 24px rgba(0, 255, 255, 0.18);
+
   color: var(--cyan);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.03em;
+
   opacity: 0;
   pointer-events: none;
+
   transform: translateY(-8px);
-  transition: opacity 180ms ease, transform 180ms ease;
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .header-email-panel a {
-  white-space: nowrap;
+  display: block;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .header-email-panel.is-open {
@@ -551,4 +568,15 @@ h1,
 h2 {
   overflow-wrap: break-word;
   word-break: break-word;
+}
+
+@media (max-width: 560px) {
+
+  .header-email-panel {
+    right: -8px;
+    max-width: 240px;
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
 }
